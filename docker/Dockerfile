@@ -22,7 +22,8 @@ RUN \
     -r /requirements.txt
 
 # Install the ESPHome Device Builder dashboard.
-RUN uv pip install --no-cache-dir esphome-device-builder==1.30.2
+ARG DEVICE_BUILDER=esphome-device-builder==1.30.2
+RUN uv pip install --no-cache-dir "${DEVICE_BUILDER}"
 
 RUN \
     platformio settings set enable_telemetry No \
